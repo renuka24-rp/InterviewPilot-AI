@@ -346,220 +346,493 @@ export default function Home() {
         </div>
 
         {/* DASHBOARD */}
-        {page === "dashboard" && (
-          <>
-            <h1 className="text-2xl font-bold tracking-tight">
-              Welcome to InterviewPilot 👋
-            </h1>
+        
+{/* DASHBOARD */}
+{page === "dashboard" && (
+  <>
+    <div className="dashboard-heading">
+      <div>
+        <div className="dashboard-eyebrow">YOUR PERSONAL INTERVIEW COACH</div>
+        <h1>Welcome back 👋</h1>
+        <p>Build confidence, one practice session at a time.</p>
+      </div>
+      <Button onClick={() => setPage("setup")}>
+        + New interview
+      </Button>
+    </div>
 
-            <p className="mb-6 mt-1 text-sm text-slate-500">
-              Practice, improve, and build confidence for your next interview.
-            </p>
+    <div className="dashboard-hero">
+      <div className="hero-content">
+        <div className="hero-pill">
+          <span className="hero-dot" />
+          READY TO PRACTICE
+        </div>
+        <h2>Turn preparation into<br />your unfair advantage.</h2>
+        <p>
+          Practice real-world interviews, sharpen your answers,
+          and discover what you need to improve.
+        </p>
+        <Button onClick={() => setPage("setup")}>
+          Start an interview →
+        </Button>
+      </div>
+      <div className="hero-visual">
+        <div className="hero-orb orb-one" />
+        <div className="hero-orb orb-two" />
+        <div className="hero-center">
+          <div className="hero-center-icon">✦</div>
+          <span>AI</span>
+          <strong>Interview Coach</strong>
+        </div>
+        <div className="floating-card floating-top">
+          <span>✦</span>
+          <div>
+            <strong>Practice smarter</strong>
+            <small>Personalized sessions</small>
+          </div>
+        </div>
+        <div className="floating-card floating-bottom">
+          <span>↗</span>
+          <div>
+            <strong>Keep improving</strong>
+            <small>Every answer counts</small>
+          </div>
+        </div>
+      </div>
+    </div>
 
-            <Panel>
-              <span className="rounded-full bg-violet-50 px-3 py-1 text-xs font-bold text-violet-700">
-                YOUR NEXT STEP
-              </span>
+    <div className="dashboard-stats">
+      <div className="stat-card">
+        <div className="stat-icon stat-purple">▤</div>
+        <span className="stat-label">Sessions completed</span>
+        <strong className="stat-value">{sessions.length}</strong>
+        <small>Practice history</small>
+      </div>
 
-              <h2 className="mt-3 text-xl font-bold">
-                Ready for your next interview?
-              </h2>
+      <div className="stat-card">
+        <div className="stat-icon stat-blue">↗</div>
+        <span className="stat-label">Average score</span>
+        <strong className="stat-value">
+          {sessions.length
+            ? Math.round(
+                sessions.reduce((sum, item) => sum + item.score, 0) /
+                  sessions.length
+              )
+            : "—"}
+          {sessions.length ? "%" : ""}
+        </strong>
+        <small>Across all sessions</small>
+      </div>
 
-              <p className="mb-4 text-sm text-slate-500">
-                Create a practice session tailored to your target role.
-              </p>
+      <div className="stat-card">
+        <div className="stat-icon stat-orange">◎</div>
+        <span className="stat-label">Focus area</span>
+        <strong className="stat-focus">Answer structure</strong>
+        <small>Build clearer, stronger responses</small>
+      </div>
+    </div>
 
-              <Button onClick={() => setPage("setup")}>
-                Start interview →
-              </Button>
-            </Panel>
+    <div className="dashboard-bottom-grid">
+      <section className="dashboard-section-card">
+        <div className="section-header">
+          <div>
+            <h3>Recent sessions</h3>
+            <p>Your interview practice history</p>
+          </div>
+          <button
+            className="text-link"
+            onClick={() => setPage("setup")}
+          >
+            Practice again →
+          </button>
+        </div>
 
-            <div className="my-5 grid gap-4 md:grid-cols-3">
-              <Panel>
-                <small className="text-slate-500">Sessions completed</small>
-                <div className="my-2 text-3xl font-bold">{sessions.length}</div>
-                <p className="text-xs text-slate-500">Saved in this browser</p>
-              </Panel>
-
-              <Panel>
-                <small className="text-slate-500">Average score</small>
-                <div className="my-2 text-3xl font-bold">
-                  {sessions.length
-                    ? Math.round(
-                        sessions.reduce((sum, item) => sum + item.score, 0) /
-                          sessions.length
-                      )
-                    : "—"}
-                </div>
-                <p className="text-xs text-slate-500">Across practice sessions</p>
-              </Panel>
-
-              <Panel>
-                <small className="text-slate-500">Practice focus</small>
-                <div className="my-2 text-3xl">🎯</div>
-                <p className="text-xs text-slate-500">
-                  Answer structure & specific examples
-                </p>
-              </Panel>
-            </div>
-
-            <Panel>
-              <h2 className="font-bold">How it works</h2>
-
-              <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                <p className="text-sm text-slate-600">
-                  <b>1. Practice</b>
-                  <br />
-                  Choose role, level and interview type.
-                </p>
-
-                <p className="text-sm text-slate-600">
-                  <b>2. Reflect</b>
-                  <br />
-                  Review feedback and your strengths.
-                </p>
-
-                <p className="text-sm text-slate-600">
-                  <b>3. Improve</b>
-                  <br />
-                  Find gaps and focus on weak areas.
-                </p>
-
-                <p className="text-sm text-slate-600">
-                  <b>4. Repeat</b>
-                  <br />
-                  Practice again and track progress.
-                </p>
+        {sessions.length === 0 ? (
+          <div className="empty-sessions">
+            <div className="empty-icon">▤</div>
+            <strong>No sessions yet</strong>
+            <p>Your completed interviews will appear here.</p>
+            <Button secondary onClick={() => setPage("setup")}>
+              Start your first session
+            </Button>
+          </div>
+        ) : (
+          sessions.slice(0, 5).map((session, i) => (
+            <div key={i} className="session-row">
+              <div className="session-avatar">✦</div>
+              <div className="session-info">
+                <strong>{session.role}</strong>
+                <small>{session.type} · {session.date}</small>
               </div>
-            </Panel>
-
-            <div className="mt-5">
-              <Panel>
-                <h2 className="mb-3 font-bold">Recent sessions</h2>
-
-                {sessions.length === 0 ? (
-                  <p className="text-sm text-slate-500">
-                    No sessions yet. Complete an interview to see it here.
-                  </p>
-                ) : (
-                  sessions.slice(0, 5).map((session, i) => (
-                    <div
-                      key={i}
-                      className="flex justify-between border-t py-3 text-sm"
-                    >
-                      <span>
-                        {session.role}
-                        <small className="ml-2 text-slate-400">
-                          {session.date}
-                        </small>
-                      </span>
-                      <b>{session.score}/100</b>
-                    </div>
-                  ))
-                )}
-              </Panel>
+              <div className="session-score">
+                <strong>{session.score}</strong>
+                <small>/100</small>
+              </div>
             </div>
-          </>
+          ))
         )}
+      </section>
+
+      <section className="dashboard-section-card">
+        <div className="section-header">
+          <div>
+            <h3>Your practice journey</h3>
+            <p>Four steps to interview confidence</p>
+          </div>
+        </div>
+
+        <div className="journey-list">
+          <div className="journey-item">
+            <div className="journey-number journey-complete">01</div>
+            <div>
+              <strong>Practice</strong>
+              <p>Answer role-specific questions</p>
+            </div>
+          </div>
+          <div className="journey-item">
+            <div className="journey-number">02</div>
+            <div>
+              <strong>Reflect</strong>
+              <p>Understand your performance</p>
+            </div>
+          </div>
+          <div className="journey-item">
+            <div className="journey-number">03</div>
+            <div>
+              <strong>Improve</strong>
+              <p>Work on your weak areas</p>
+            </div>
+          </div>
+          <div className="journey-item">
+            <div className="journey-number">04</div>
+            <div>
+              <strong>Repeat</strong>
+              <p>Build confidence over time</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="journey-footer">
+          <span>Start your journey today</span>
+          <button onClick={() => setPage("setup")}>→</button>
+        </div>
+      </section>
+    </div>
+  </>
+)}
+
 
         {/* INTERVIEW SETUP */}
-        {page === "setup" && (
-          <>
-            <h1 className="text-2xl font-bold">Configure interview</h1>
+        
+{/* INTERVIEW SETUP */}
+{page === "setup" && (
+  <>
+    <div className="mb-6">
+      <div className="mb-2 text-xs font-bold tracking-[1.5px] text-violet-600">
+        INTERVIEW WORKSPACE
+      </div>
+      <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
+        Configure your interview
+      </h1>
+      <p className="mt-2 text-sm text-slate-500">
+        Personalize your practice session to match the opportunity you're targeting.
+      </p>
+    </div>
 
-            <p className="mb-5 text-sm text-slate-500">
-              Personalize a session based on the job you are targeting.
+    {/* Progress steps */}
+    <div className="mb-6 flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="flex items-center gap-2">
+        <div className="grid h-8 w-8 place-items-center rounded-full bg-violet-600 text-xs font-bold text-white">
+          01
+        </div>
+        <span className="text-sm font-semibold text-slate-900">Configure</span>
+      </div>
+
+      <div className="h-px flex-1 bg-slate-200" />
+
+      <div className="flex items-center gap-2 opacity-50">
+        <div className="grid h-8 w-8 place-items-center rounded-full bg-slate-100 text-xs font-bold text-slate-500">
+          02
+        </div>
+        <span className="hidden text-sm font-medium text-slate-500 sm:block">
+          Practice
+        </span>
+      </div>
+
+      <div className="h-px flex-1 bg-slate-200" />
+
+      <div className="flex items-center gap-2 opacity-50">
+        <div className="grid h-8 w-8 place-items-center rounded-full bg-slate-100 text-xs font-bold text-slate-500">
+          03
+        </div>
+        <span className="hidden text-sm font-medium text-slate-500 sm:block">
+          Review
+        </span>
+      </div>
+    </div>
+
+    <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_300px]">
+      {/* Main form */}
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+        <div className="mb-6 flex items-center gap-3 border-b border-slate-100 pb-5">
+          <div className="grid h-11 w-11 place-items-center rounded-xl bg-violet-50 text-xl text-violet-600">
+            ✦
+          </div>
+          <div>
+            <h2 className="font-bold text-slate-900">Session details</h2>
+            <p className="mt-1 text-xs text-slate-500">
+              Tell us what you're preparing for
             </p>
+          </div>
+        </div>
 
-            <Panel>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <label className="text-xs font-semibold text-slate-600">
-                  Target role
-                  <input
-                    value={role}
-                    onChange={(e) => setRole(e.target.value)}
-                    className="mt-1 w-full rounded-lg border p-3 text-sm"
-                    placeholder="e.g. Product Manager"
-                  />
-                </label>
+        {/* Role and level */}
+        <div className="grid gap-5 sm:grid-cols-2">
+          <label className="block text-sm font-semibold text-slate-700">
+            Target role
+            <input
+              value={role}
+              onChange={(e) => setRole(e.target.value)}
+              className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm transition focus:border-violet-500 focus:bg-white"
+              placeholder="e.g. Product Manager"
+            />
+            <span className="mt-1.5 block text-xs font-normal text-slate-400">
+              The position you're interviewing for
+            </span>
+          </label>
 
-                <label className="text-xs font-semibold text-slate-600">
-                  Experience level
-                  <select
-                    value={level}
-                    onChange={(e) => setLevel(e.target.value)}
-                    className="mt-1 w-full rounded-lg border p-3 text-sm"
-                  >
-                    <option>Student / Fresher</option>
-                    <option>0–2 years</option>
-                    <option>2–5 years</option>
-                    <option>5+ years</option>
-                  </select>
-                </label>
+          <label className="block text-sm font-semibold text-slate-700">
+            Experience level
+            <select
+              value={level}
+              onChange={(e) => setLevel(e.target.value)}
+              className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm"
+            >
+              <option>Student / Fresher</option>
+              <option>0–2 years</option>
+              <option>2–5 years</option>
+              <option>5+ years</option>
+            </select>
+            <span className="mt-1.5 block text-xs font-normal text-slate-400">
+              Choose your current experience
+            </span>
+          </label>
+        </div>
 
-                <label className="text-xs font-semibold text-slate-600">
-                  Interview type
-                  <select
-                    value={type}
-                    onChange={(e) => setType(e.target.value)}
-                    className="mt-1 w-full rounded-lg border p-3 text-sm"
-                  >
-                    {[
-                      "Mixed interview",
-                      "Behavioral",
-                      "Situational",
-                      "Technical",
-                      "Project deep dive",
-                    ].map((option) => (
-                      <option key={option}>{option}</option>
-                    ))}
-                  </select>
-                </label>
+        {/* Interview type */}
+        <div className="mt-6">
+          <div className="mb-3 flex items-center justify-between">
+            <label className="text-sm font-semibold text-slate-700">
+              Interview type
+            </label>
+            <span className="text-xs text-slate-400">Choose your focus</span>
+          </div>
 
-                <label className="text-xs font-semibold text-slate-600">
-                  Number of questions
-                  <select
-                    value={count}
-                    onChange={(e) => setCount(Number(e.target.value))}
-                    className="mt-1 w-full rounded-lg border p-3 text-sm"
-                  >
-                    {[3, 5, 10, 15].map((number) => (
-                      <option key={number} value={number}>
-                        {number}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              </div>
-
-              <label className="mt-4 block text-xs font-semibold text-slate-600">
-                Job description / context
-                <textarea
-                  value={jd}
-                  onChange={(e) => setJd(e.target.value)}
-                  className="mt-1 min-h-28 w-full rounded-lg border p-3 text-sm"
-                  placeholder="Paste the job description here..."
+          <div className="grid gap-3 sm:grid-cols-2">
+            {[
+              {
+                name: "Mixed interview",
+                icon: "✦",
+                description: "A balanced mix of question types",
+              },
+              {
+                name: "Behavioral",
+                icon: "◉",
+                description: "Your experiences and decision-making",
+              },
+              {
+                name: "Situational",
+                icon: "↗",
+                description: "Real-world scenarios and challenges",
+              },
+              {
+                name: "Technical",
+                icon: "⌘",
+                description: "Role-specific knowledge and skills",
+              },
+              {
+                name: "Project deep dive",
+                icon: "▤",
+                description: "Projects, ownership, and execution",
+              },
+            ].map((option) => (
+              <button
+                key={option.name}
+                type="button"
+                onClick={() => setType(option.name)}
+                className={`flex items-start gap-3 rounded-xl border p-4 text-left transition ${
+                  type === option.name
+                    ? "border-violet-500 bg-violet-50 ring-2 ring-violet-100"
+                    : "border-slate-200 bg-white hover:border-violet-300 hover:bg-slate-50"
+                }`}
+              >
+                <div
+                  className={`grid h-9 w-9 flex-shrink-0 place-items-center rounded-lg text-base ${
+                    type === option.name
+                      ? "bg-violet-600 text-white"
+                      : "bg-slate-100 text-slate-500"
+                  }`}
+                >
+                  {option.icon}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="text-sm font-bold text-slate-800">
+                    {option.name}
+                  </div>
+                  <div className="mt-1 text-xs leading-5 text-slate-500">
+                    {option.description}
+                  </div>
+                </div>
+                <div
+                  className={`mt-1 h-4 w-4 flex-shrink-0 rounded-full border ${
+                    type === option.name
+                      ? "border-violet-600 bg-violet-600 ring-2 ring-violet-100"
+                      : "border-slate-300 bg-white"
+                  }`}
                 />
-              </label>
+              </button>
+            ))}
+          </div>
+        </div>
 
-              <label className="mt-4 block text-xs font-semibold text-slate-600">
-                Candidate background
-                <textarea
-                  value={background}
-                  onChange={(e) => setBackground(e.target.value)}
-                  className="mt-1 min-h-24 w-full rounded-lg border p-3 text-sm"
-                  placeholder="Projects, skills, experience..."
-                />
-              </label>
+        {/* Question count */}
+        <div className="mt-6">
+          <label className="block text-sm font-semibold text-slate-700">
+            Number of questions
+          </label>
+          <div className="mt-3 grid grid-cols-4 gap-2">
+            {[3, 5, 10, 15].map((number) => (
+              <button
+                key={number}
+                type="button"
+                onClick={() => setCount(number)}
+                className={`rounded-xl border py-3 text-sm font-bold transition ${
+                  count === number
+                    ? "border-violet-500 bg-violet-600 text-white shadow-sm"
+                    : "border-slate-200 bg-slate-50 text-slate-600 hover:border-violet-300"
+                }`}
+              >
+                {number}
+              </button>
+            ))}
+          </div>
+        </div>
 
-              <div className="mt-5">
-                <Button onClick={startInterview} disabled={busy}>
-                  {busy ? "Generating..." : "Start practice →"}
-                </Button>
+        {/* Job description */}
+        <div className="mt-6">
+          <label className="block text-sm font-semibold text-slate-700">
+            Job description
+            <span className="ml-2 text-xs font-normal text-slate-400">
+              Optional
+            </span>
+          </label>
+          <textarea
+            value={jd}
+            onChange={(e) => setJd(e.target.value)}
+            className="mt-2 min-h-36 w-full rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6 transition focus:border-violet-500 focus:bg-white"
+            placeholder="Paste the job description here. Include responsibilities, required skills, qualifications, or anything you want the interview to focus on..."
+          />
+          <p className="mt-1.5 text-xs text-slate-400">
+            Adding the JD helps tailor questions to the role.
+          </p>
+        </div>
+
+        {/* Candidate background */}
+        <div className="mt-5">
+          <label className="block text-sm font-semibold text-slate-700">
+            Your background
+            <span className="ml-2 text-xs font-normal text-slate-400">
+              Optional
+            </span>
+          </label>
+          <textarea
+            value={background}
+            onChange={(e) => setBackground(e.target.value)}
+            className="mt-2 min-h-28 w-full rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6 transition focus:border-violet-500 focus:bg-white"
+            placeholder="Share your experience, projects, skills, achievements, or resume highlights..."
+          />
+        </div>
+
+        {/* CTA */}
+        <div className="mt-7 flex flex-col justify-between gap-4 border-t border-slate-100 pt-6 sm:flex-row sm:items-center">
+          <div>
+            <p className="text-sm font-bold text-slate-800">
+              Ready when you are
+            </p>
+            <p className="mt-1 text-xs text-slate-500">
+              Your session will include {count} questions.
+            </p>
+          </div>
+          <Button onClick={startInterview} disabled={busy}>
+            {busy ? "Preparing interview..." : "Start practice →"}
+          </Button>
+        </div>
+      </div>
+
+      {/* Right tips panel */}
+      <aside className="space-y-4">
+        <div className="overflow-hidden rounded-2xl bg-gradient-to-br from-[#191d35] to-[#35215d] p-5 text-white shadow-sm">
+          <div className="mb-4 grid h-10 w-10 place-items-center rounded-xl bg-white/10 text-xl">
+            ✦
+          </div>
+          <h3 className="text-lg font-bold">Practice with purpose</h3>
+          <p className="mt-2 text-sm leading-6 text-violet-100">
+            The best interviews aren't memorized. They're built through structured
+            thinking and practice.
+          </p>
+          <div className="mt-5 rounded-xl border border-white/10 bg-white/5 p-3">
+            <div className="text-xs font-semibold text-violet-200">
+              YOUR SESSION
+            </div>
+            <div className="mt-2 flex items-center justify-between text-sm">
+              <span>Role</span>
+              <strong className="max-w-[130px] truncate text-right">{role || "Not set"}</strong>
+            </div>
+            <div className="mt-2 flex items-center justify-between text-sm">
+              <span>Format</span>
+              <strong>{type}</strong>
+            </div>
+            <div className="mt-2 flex items-center justify-between text-sm">
+              <span>Questions</span>
+              <strong>{count}</strong>
+            </div>
+          </div>
+        </div>
+
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h3 className="font-bold text-slate-900">Quick preparation tips</h3>
+          <div className="mt-4 space-y-4">
+            {[
+              ["01", "Use examples", "Ground answers in real experiences or projects."],
+              ["02", "Think out loud", "Explain your reasoning and trade-offs."],
+              ["03", "Stay structured", "Use STAR or P.A.C.E. when they fit."],
+              ["04", "Reflect", "Turn feedback into one actionable improvement."],
+            ].map(([number, title, description]) => (
+              <div key={number} className="flex gap-3">
+                <div className="grid h-8 w-8 flex-shrink-0 place-items-center rounded-lg bg-violet-50 text-xs font-bold text-violet-600">
+                  {number}
+                </div>
+                <div>
+                  <div className="text-sm font-semibold text-slate-800">{title}</div>
+                  <p className="mt-1 text-xs leading-5 text-slate-500">
+                    {description}
+                  </p>
+                </div>
               </div>
-            </Panel>
-          </>
-        )}
+            ))}
+          </div>
+        </div>
+
+        <div className="rounded-xl border border-violet-100 bg-violet-50 p-4">
+          <p className="text-xs leading-5 text-violet-700">
+            <strong>Note:</strong> Feedback is coaching guidance, not a prediction
+            of hiring outcomes.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </>
+)}
 
         {/* INTERVIEW */}
         {page === "interview" && questions.length > 0 && (
