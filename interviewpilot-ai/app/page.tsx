@@ -1367,8 +1367,7 @@ function QuickDrill() {
           <Button
             onClick={() => {
               if (!answer.trim()) return;
-              setResult(demoEvaluate(answer));
-            }}
+               setResult(demoEvaluate(drills[questionIndex], answer));            }}
             disabled={!answer.trim()}
           >
             Get demo feedback
