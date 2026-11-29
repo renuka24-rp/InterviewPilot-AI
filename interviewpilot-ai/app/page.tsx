@@ -194,7 +194,7 @@ export default function Home() {
         data = {
           mode: "demo",
           feedback: {
-            ...demoEvaluate(""),
+           ...demoEvaluate("", ""),
             overall: 0,
             tips: ["Try answering this question before skipping next time."],
           },
